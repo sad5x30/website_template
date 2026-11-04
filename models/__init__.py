@@ -1,3 +1,3 @@
-from .user import Users
+from .user import Users, OAuthAccount
 
-__all__ = ["Users"]
+__all__ = ["Users", "OAuthAccount"]

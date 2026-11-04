@@ -19,13 +19,14 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
   <main class="flex min-h-screen items-center justify-center px-6 py-12">
     <section class="w-full max-w-lg text-center">
-      <div class="mx-auto mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-lg font-bold text-white shadow-lg">W</div>
+      <div class="mx-auto mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-lg font-bold text-white">W</div>
       <p class="mb-3 text-sm font-semibold uppercase tracking-[.2em] text-slate-400">Ваше пространство</p>
       <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Добро пожаловать</h1>
       <p class="mx-auto mt-4 max-w-sm text-base leading-7 text-slate-500">Войдите в аккаунт или создайте новый, чтобы продолжить.</p>
       <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-        <button type="button" data-open-modal="login" class="rounded-xl bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:-translate-y-0.5 hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-slate-300">Войти</button>
-        <button type="button" data-open-modal="register" class="rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200">Зарегистрироваться</button>
+        <button type="button" data-open-modal="login" class="rounded-xl bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-slate-300">Войти</button>
+        <button type="button" data-open-modal="register" class="rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200">Зарегистрироваться</button>
+        <button type="button" id="open-profile" class="rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Профиль</button>
       </div>
       <p id="session-message" class="mt-8 hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status"></p>
     </section>
@@ -33,35 +34,49 @@
 
   <div id="login-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-8 backdrop-blur-sm" aria-hidden="true">
     <section class="modal-panel relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl sm:p-9" role="dialog" aria-modal="true" aria-labelledby="login-title">
-      <button type="button" data-close-modal aria-label="Закрыть" class="absolute right-5 top-5 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">✕</button>
+      <button type="button" data-close-modal aria-label="Закрыть" class="absolute right-5 top-5 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">×</button>
       <p class="text-sm font-medium text-slate-400">С возвращением</p>
       <h2 id="login-title" class="mt-1 text-2xl font-semibold tracking-tight">Войти в аккаунт</h2>
       <form id="login-form" class="mt-7 space-y-5" novalidate>
-        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Email</span><input name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="you@example.com"></label>
-        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Пароль</span><input name="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="Введите пароль"></label>
+        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Email</span><input name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="you@example.com"></label>
+        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Пароль</span><input name="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="Введите пароль"></label>
         <p class="form-message hidden rounded-xl px-4 py-3 text-sm" role="alert"></p>
-        <button type="submit" class="submit-button flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 disabled:cursor-wait disabled:opacity-60"><span class="button-label">Войти</span><svg class="spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" class="opacity-25"></circle><path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path></svg></button>
+        <button type="submit" class="submit-button flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-wait disabled:opacity-60"><span class="button-label">Войти</span><svg class="spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" class="opacity-25"></circle><path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path></svg></button>
       </form>
+      <div class="my-5 flex items-center gap-3 text-xs uppercase tracking-widest text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>или<span class="h-px flex-1 bg-slate-200"></span></div>
+      <button type="button" data-google-login class="google-button flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"><svg aria-hidden="true" viewBox="0 0 48 48" class="h-5 w-5"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4v-5.2H5.8a20 20 0 0 0 0 17.8l6.8-5.2Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4Z"/></svg><span>Войти через Google</span></button>
       <p class="mt-6 text-center text-sm text-slate-500">Нет аккаунта? <button type="button" data-switch-modal="register" class="font-semibold text-slate-900 hover:underline">Зарегистрироваться</button></p>
     </section>
   </div>
 
   <div id="register-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-8 backdrop-blur-sm" aria-hidden="true">
     <section class="modal-panel relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl sm:p-9" role="dialog" aria-modal="true" aria-labelledby="register-title">
-      <button type="button" data-close-modal aria-label="Закрыть" class="absolute right-5 top-5 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">✕</button>
+      <button type="button" data-close-modal aria-label="Закрыть" class="absolute right-5 top-5 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">×</button>
       <p class="text-sm font-medium text-slate-400">Это займет минуту</p>
       <h2 id="register-title" class="mt-1 text-2xl font-semibold tracking-tight">Создать аккаунт</h2>
       <form id="register-form" class="mt-7 space-y-5" novalidate>
-        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Email</span><input name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="you@example.com"></label>
-        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Пароль</span><input name="password" type="password" autocomplete="new-password" required minlength="8" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="Не менее 8 символов"></label>
-        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Повторите пароль</span><input name="password_confirm" type="password" autocomplete="new-password" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="Введите пароль еще раз"></label>
+        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Email</span><input name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="you@example.com"></label>
+        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Пароль</span><input name="password" type="password" autocomplete="new-password" required minlength="8" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="Не менее 8 символов"></label>
+        <label class="block"><span class="mb-2 block text-sm font-medium text-slate-700">Повторите пароль</span><input name="password_confirm" type="password" autocomplete="new-password" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-100" placeholder="Введите пароль еще раз"></label>
         <p class="form-message hidden rounded-xl px-4 py-3 text-sm" role="alert"></p>
-        <button type="submit" class="submit-button flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 disabled:cursor-wait disabled:opacity-60"><span class="button-label">Зарегистрироваться</span><svg class="spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" class="opacity-25"></circle><path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path></svg></button>
+        <button type="submit" class="submit-button flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-wait disabled:opacity-60"><span class="button-label">Зарегистрироваться</span><svg class="spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" class="opacity-25"></circle><path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path></svg></button>
       </form>
+      <div class="my-5 flex items-center gap-3 text-xs uppercase tracking-widest text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>или<span class="h-px flex-1 bg-slate-200"></span></div>
+      <button type="button" data-google-login class="google-button flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"><svg aria-hidden="true" viewBox="0 0 48 48" class="h-5 w-5"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4v-5.2H5.8a20 20 0 0 0 0 17.8l6.8-5.2Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4Z"/></svg><span>Войти через Google</span></button>
       <p class="mt-6 text-center text-sm text-slate-500">Уже есть аккаунт? <button type="button" data-switch-modal="login" class="font-semibold text-slate-900 hover:underline">Войти</button></p>
     </section>
   </div>
 
-  <script src="static/scripts/script.js"></script>
+  <div id="profile-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-8 backdrop-blur-sm" aria-hidden="true">
+    <section class="modal-panel relative w-full max-w-md rounded-2xl bg-white p-7 shadow-2xl sm:p-9" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <button type="button" data-close-modal aria-label="Закрыть" class="absolute right-5 top-5 rounded-lg p-2 text-slate-400 hover:bg-slate-100">×</button>
+      <p class="text-sm font-medium text-slate-400">Личный кабинет</p><h2 id="profile-title" class="mt-1 text-2xl font-semibold">Профиль</h2>
+      <p id="profile-message" class="mt-5 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600" role="status">Загружаем профиль…</p>
+      <dl id="profile-data" class="mt-6 hidden space-y-4 text-sm"><div><dt class="text-slate-400">Email</dt><dd id="profile-email" class="mt-1 font-medium"></dd></div><div><dt class="text-slate-400">Имя пользователя</dt><dd id="profile-username" class="mt-1 font-medium"></dd></div><div><dt class="text-slate-400">Статус</dt><dd id="profile-status" class="mt-1 font-medium"></dd></div></dl>
+      <button type="button" id="logout-button" class="mt-7 hidden text-sm font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">Выйти</button>
+    </section>
+  </div>
+  <script src="/static/scripts/api.js"></script>
+  <script src="/static/scripts/script.js"></script>
 </body>
 </html>
