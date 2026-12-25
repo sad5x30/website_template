@@ -35,16 +35,20 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # 5. Получаем URL базы данных
-db_url = os.getenv("DATABASE_URL")
-if not db_url:
-    raise ValueError("DATABASE_URL не найдена в переменной окружения или .env файле!")
+if os.getenv("TESTING") == "1":
+    db_url = os.getenv("TEST_DATABASE_URL")
+else:
+    db_url = os.getenv("DATABASE_URL")
+
+#$env:TESTING="1"; alembic upgrade head для тестовой базы данных
 
 # Для асинхронного Alembic строка ОБЯЗАТЕЛЬНО должна содержать +asyncpg
-if "postgresql://" in db_url and "asyncpg" not in db_url:
-    db_url = db_url.replace("postgresql://", "postgresql+asyncpg://")
+#if "postgresql://" in db_url and "asyncpg" not in db_url:
+    #db_url = db_url.replace("postgresql://", "postgresql+asyncpg://")
 
 # Самое главное: передаем строку в настройки, откуда её будет читать async_engine_from_config
-config.set_main_option("sqlalchemy.url", db_url)
+if db_url:
+    config.set_main_option("sqlalchemy.url", db_url)
 
 target_metadata = Base.metadata
 

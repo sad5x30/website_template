@@ -1,6 +1,6 @@
 // API calls are kept separate from the page and modal behavior.
 const API_BASE_URL = '';
-const GOOGLE_CALLBACK_URL =  window.location.origin + '/auth/callback';
+const GOOGLE_CALLBACK_URL = 'http://127.0.0.1:8000';
 
 async function readResponse(response) {
   if (response.status === 204) return null;
@@ -44,7 +44,7 @@ const authApi = {
     const query = new URLSearchParams({ redirect_url: GOOGLE_CALLBACK_URL });
     const { payload } = await apiRequest(`/auth/google/authorize?${query}`);
     if (!payload?.authorization_url) throw new Error('Сервер не вернул ссылку авторизации Google.');
-    window.location.href = payload.authorization_url;
+     window.location.href = '/auth/google/authorize?redirect_url=http://127.0.0.1:8000';
   },
   async googleCallback(code, state) {
     return apiRequest('/auth/google/callback', {

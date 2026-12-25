@@ -140,3 +140,28 @@
 
   if (new URLSearchParams(window.location.search).get('profile') === '1') showProfile();
 })();
+
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const response = await fetch("/auth/status");
+    const data = await response.json();
+
+    const loginBtn = document.querySelector('.btn-login'); // Замените на ваши селекторы
+    const registerBtn = document.querySelector('.btn-register');
+    const profileBtn = document.querySelector('.btn-profile');
+    const welcomeText = document.querySelector('.welcome-text');
+
+    if (data.authenticated) {
+      if (loginBtn) loginBtn.style.display = 'none';
+      if (registerBtn) registerBtn.style.display = 'none';
+      if (profileBtn) profileBtn.style.display = 'block';
+      if (welcomeText) welcomeText.textContent = `Добро пожаловать, ${data.email}!`;
+    } else {
+      if (loginBtn) loginBtn.style.display = 'block';
+      if (registerBtn) registerBtn.style.display = 'block';
+      if (profileBtn) profileBtn.style.display = 'none'; 
+    }
+  } catch (error) {
+    console.error('Error fetching auth status:', error);
+  }
+});

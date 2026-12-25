@@ -9,9 +9,13 @@ from fastapi import Depends
 load_dotenv(".env") # Загружаем переменные окружения из файла .env
 
 # Получаем путь из переменных окружения
-DATABASE_URL = os.getenv("DATABASE_URL")
 
-print("DEBUG URL:", DATABASE_URL)  # Выводим значение переменной окружения для отладки
+if os.getenv("TESTING") == "1":
+    DATABASE_URL = os.getenv("TEST_DATABASE_URL")  # Используем тестовую базу данных, если переменная окружения TESTING установлена в "1"
+else:
+    DATABASE_URL = os.getenv("DATABASE_URL")
+
+print("DATABASE_URL:", DATABASE_URL)  # Выводим значение переменной окружения для отладки
 # Создаем асинхронный движок
 engine = create_async_engine(DATABASE_URL, echo=True, poolclass=NullPool)
 
